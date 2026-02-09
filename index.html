@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<title>Chocolate Day 🍫</title>
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        background: linear-gradient(135deg, #3b1d12, #8b4513);
+        font-family: 'Segoe UI', sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: white;
+        text-align: center;
+    }
+
+    .box {
+        background: rgba(0,0,0,0.55);
+        padding: 30px;
+        border-radius: 20px;
+        max-width: 400px;
+        animation: fade 0.6s ease;
+    }
+
+    img {
+        width: 100%;
+        max-width: 220px;
+        border-radius: 15px;
+        margin: 15px 0;
+        box-shadow: 0 0 15px rgba(0,0,0,0.6);
+    }
+
+    button {
+        padding: 10px 22px;
+        margin: 10px;
+        font-size: 16px;
+        border: none;
+        border-radius: 20px;
+        cursor: pointer;
+    }
+
+    .yes {
+        background: #ff7a18;
+        color: white;
+    }
+
+    .no {
+        background: #555;
+        color: white;
+    }
+
+    @keyframes fade {
+        from {opacity:0; transform: scale(0.8);}
+        to {opacity:1; transform: scale(1);}
+    }
+</style>
+</head>
+
+<body>
+
+<!-- STEP 1 -->
+<div class="box" id="step1">
+    <h2>Duggu ❤️</h2>
+    <p>
+        Kya tum Gudda ke saath<br>
+        Chocolate Day celebrate karogi? 🍫😊
+    </p>
+    <button class="yes" onclick="yesClick()">YES 😍</button>
+    <button class="no" onclick="noClick()">NO 🙈</button>
+</div>
+
+<!-- YES CONTENT -->
+<div class="box" id="step2" style="display:none;">
+    <h1>Happy Chocolate Day 🍫</h1>
+
+    <!-- CHOCOLATE IMAGE -->
+    <img src="https://images.unsplash.com/photo-1606312619344-6d1c0f5f8d89" alt="Chocolate">
+
+    <p>
+        Aaj ke din ek baat kehni thi Duggu 💖<br><br>
+        Jaise chocolate me sweetness hoti hai,<br>
+        waise hi tum meri life ko har din sweet bana deti ho 😊<br><br>
+        Tumhari ek smile, Gudda ke din ko special bana deti hai ✨<br>
+        Aur aaj ye chocolate sirf tumhare liye 🍫❤️<br><br>
+        — Tumhara Gudda 💞
+    </p>
+</div>
+
+<!-- NO STEP -->
+<div class="box" id="step3" style="display:none;">
+    <p>
+        Sach me NO? 😢<br><br>
+        Kya Gudda itna bhi bura nahi lagta?<br>
+        Ek choti si chocolate bhi nahi logi? 🍫🥺
+    </p>
+    <button class="yes" onclick="requestClick()">Soch lo 😅</button>
+</div>
+
+<!-- NO REQUEST -->
+<div class="box" id="step4" style="display:none;">
+    <p>
+        Duggu please maan jao na 🥺❤️<br><br>
+        Ye chocolate sirf gift nahi,<br>
+        Gudda ki taraf se thodi si care hai 💝<br><br>
+        Ab to YES bol do 😄🍫
+    </p>
+    <button class="yes" onclick="yesClick()">Ab YES 😍</button>
+</div>
+
+<script>
+    function yesClick() {
+        hideAll();
+        document.getElementById("step2").style.display = "block";
+    }
+
+    function noClick() {
+        hideAll();
+        document.getElementById("step3").style.display = "block";
+    }
+
+    function requestClick() {
+        hideAll();
+        document.getElementById("step4").style.display = "block";
+    }
+
+    function hideAll() {
+        document.getElementById("step1").style.display = "none";
+        document.getElementById("step2").style.display = "none";
+        document.getElementById("step3").style.display = "none";
+        document.getElementById("step4").style.display = "none";
+    }
+</script>
+
+</body>
+</html>
